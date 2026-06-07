@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌸 Sarah's Summer Camp 2026 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     Sarah's Summer Camp Tracker — pink • anime • art • games
+     ========================================================= */
+  :root{
+    --pink:        #ff5fa2;
+    --pink-soft:   #ffb3d4;
+    --pink-pale:   #ffe3f0;
+    --pink-cloud:  #fff4fa;
+    --grape:       #9b5de5;
+    --grape-soft:  #c8a8f0;
+    --mint:        #3ec9a7;
+    --sky:         #4ec5f0;
+    --coral:       #ff8a6b;
+    --sun:         #ffc24b;
+    --ink:         #4a2d44;
+    --ink-soft:    #8a6f82;
+    --card:        #ffffff;
+    --check:       #2ecf86;
+    --shadow:      0 8px 24px rgba(255,95,162,.18);
+    --shadow-lg:   0 14px 40px rgba(155,93,229,.22);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #ffe9f4 0%, transparent 60%),
+      radial-gradient(1000px 600px at -10% 110%, #efe4ff 0%, transparent 55%),
+      linear-gradient(160deg, #fff6fb 0%, #fdeaf6 45%, #f3e9ff 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+    /* crisp, high-quality text rendering on every display */
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    -webkit-text-size-adjust:100%;
+  }
+  /* floating background sparkles */
+  .bg-deco{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .bg-deco span{ position:absolute; font-size:26px; opacity:.45; animation:float 9s ease-in-out infinite; filter:saturate(1.1); }
+  @keyframes float{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-22px) rotate(12deg);} }
+
+  .wrap{ position:relative; z-index:1; max-width:860px; margin:0 auto; padding:26px 18px 90px; }
+
+  /* ---------- Header ---------- */
+  header{ text-align:center; margin-bottom:18px; }
+  .title{
+    font-family:'Baloo 2',cursive; font-weight:800;
+    font-size:clamp(34px,7vw,58px); line-height:1.02; margin:0;
+    color:var(--pink);
+    text-shadow:0 3px 0 #fff, 0 6px 14px rgba(255,95,162,.35);
+    letter-spacing:.5px;
+  }
+  .title .spark{ -webkit-text-fill-color:initial; }
+  .subtitle{
+    font-family:'Baloo 2',cursive; font-weight:600;
+    color:var(--grape); font-size:clamp(15px,2.6vw,20px); margin:6px 0 2px;
+  }
+  .where{ color:var(--ink-soft); font-size:14px; font-weight:700; margin:0; }
+  .addr{
+    display:inline-block; margin:6px 4px 0; text-decoration:none;
+    font-size:13px; font-weight:800; color:var(--grape);
+    background:#fff; border:2px solid var(--pink-soft); border-radius:999px;
+    padding:4px 14px; box-shadow:var(--shadow); transition:transform .1s, box-shadow .15s;
+  }
+  .addr:hover{ transform:translateY(-1px); box-shadow:var(--shadow-lg); border-color:var(--pink); }
+
+  /* ---------- Progress hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,#ff7db5,#9b5de5);
+    border-radius:26px; padding:20px 22px; color:#fff;
+    box-shadow:var(--shadow-lg); margin:20px 0 10px; position:relative; overflow:hidden;
+  }
+  .hero::after{ content:"🌸"; position:absolute; right:-10px; bottom:-18px; font-size:120px; opacity:.18; transform:rotate(-12deg); }
+  .hero h2{ font-family:'Baloo 2',cursive; margin:0 0 4px; font-size:22px; }
+  .hero p{ margin:0 0 14px; font-weight:700; opacity:.95; font-size:14px; }
+  .barwrap{ position:relative; }
+  .bar{ height:22px; background:rgba(255,255,255,.28); border-radius:999px; overflow:hidden; box-shadow:inset 0 2px 6px rgba(0,0,0,.12); }
+  .bar-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg,#ffe14b,#ff8a6b,#ff5fa2);
+    border-radius:999px; transition:width .6s cubic-bezier(.34,1.56,.64,1);
+    box-shadow:0 0 12px rgba(255,225,75,.6);
+  }
+  .runner{ position:absolute; top:50%; transform:translate(-50%,-58%) scaleX(-1); font-size:26px; transition:left .6s cubic-bezier(.34,1.56,.64,1); filter:drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+  .stat-row{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .stat{ background:rgba(255,255,255,.2); border-radius:14px; padding:8px 14px; font-weight:800; font-size:14px; backdrop-filter:blur(4px); }
+  .stat b{ font-size:18px; }
+
+  /* ---------- Legend (her programs) ---------- */
+  .legend{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0 4px; }
+  .leg{
+    background:var(--card); border-radius:16px; padding:12px 12px 12px 14px;
+    box-shadow:var(--shadow); display:flex; gap:10px; align-items:center;
+    border-left:7px solid var(--c,#ff5fa2);
+  }
+  .leg .ico{ font-size:26px; line-height:1; }
+  .leg .nm{ font-family:'Baloo 2',cursive; font-weight:700; font-size:14.5px; color:var(--ink); }
+  .leg .tm{ font-size:11.5px; color:var(--ink-soft); font-weight:700; }
+
+  /* ---------- Camp info ---------- */
+  .info{ background:var(--card); border-radius:20px; padding:16px 18px; margin:16px 0 4px; box-shadow:var(--shadow); border:3px solid #fff; }
+  .info-title{ font-family:'Baloo 2',cursive; color:var(--pink); font-size:18px; margin:0 0 12px; }
+  .rhythm{ display:flex; flex-direction:column; gap:8px; }
+  .rstep{ display:flex; gap:12px; align-items:baseline; padding:8px 13px; background:var(--pink-cloud); border-radius:12px; }
+  .rstep b{ font-family:'Baloo 2',cursive; color:var(--grape); font-size:13.5px; min-width:92px; flex:none; }
+  .rstep span{ font-size:13px; font-weight:700; color:var(--ink); }
+  .grown{ margin-top:14px; border-top:1px dashed var(--pink-soft); padding-top:6px; }
+  .grown summary{ cursor:pointer; font-family:'Baloo 2',cursive; font-weight:700; color:var(--grape); font-size:14.5px; padding:8px 2px; list-style:none; }
+  .grown summary::-webkit-details-marker{ display:none; }
+  .grown summary::before{ content:"▸ "; }
+  .grown[open] summary::before{ content:"▾ "; }
+  .grown-body{ font-size:13px; font-weight:600; color:var(--ink); line-height:1.55; padding:2px 2px 4px; }
+  .grown-body p{ margin:9px 0; }
+  .grown-body a{ color:var(--pink); font-weight:800; text-decoration:none; }
+  .grown-body a:hover{ text-decoration:underline; }
+  .grown-body b{ color:var(--grape); }
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:18px 0 6px; }
+  .btn{
+    font-family:'Baloo 2',cursive; font-weight:700; font-size:14px; cursor:pointer;
+    border:none; border-radius:999px; padding:9px 18px; color:#fff;
+    background:var(--grape); box-shadow:0 4px 0 #7b3fc4; transition:transform .08s, box-shadow .08s;
+  }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #7b3fc4; }
+  .btn.ghost{ background:#fff; color:var(--grape); box-shadow:0 4px 0 #e4d4f7; }
+  .btn.pink{ background:var(--pink); box-shadow:0 4px 0 #d33d81; }
+
+  /* ---------- Week cards ---------- */
+  .week{
+    background:var(--card); border-radius:24px; padding:0; margin:16px 0;
+    box-shadow:var(--shadow); overflow:hidden; border:3px solid #fff;
+    transition:box-shadow .2s;
+  }
+  .week.done{ box-shadow:0 0 0 3px var(--sun), var(--shadow-lg); }
+  .week-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:14px 18px; background:linear-gradient(135deg,var(--pink-pale),var(--pink-cloud));
+    border-bottom:2px dashed var(--pink-soft);
+  }
+  .week-head .wk{ font-family:'Baloo 2',cursive; font-weight:800; color:var(--pink); font-size:18px; }
+  .week-head .rng{ font-size:12.5px; color:var(--ink-soft); font-weight:700; }
+  .badge-slot{ font-size:30px; min-width:34px; text-align:center; }
+  .badge-slot.pop{ animation:pop .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes pop{ 0%{ transform:scale(0) rotate(-30deg);} 100%{ transform:scale(1) rotate(0);} }
+
+  .days{ padding:8px 12px 14px; }
+  .day{
+    display:flex; align-items:stretch; gap:12px; padding:11px 8px;
+    border-bottom:1px solid #fbe9f3;
+  }
+  .day:last-child{ border-bottom:none; }
+  .daydate{ width:74px; flex:none; text-align:center; }
+  .daydate .dow{ font-family:'Baloo 2',cursive; font-weight:800; color:var(--grape); font-size:15px; }
+  .daydate .dnum{ font-size:12px; color:var(--ink-soft); font-weight:800; }
+  .daydate .dot{ width:10px; height:10px; border-radius:50%; background:var(--pink-soft); margin:4px auto 0; }
+  .daydate .dot.full{ background:var(--check); box-shadow:0 0 0 3px #d5f6e6; }
+
+  .sessions{ flex:1; display:flex; flex-direction:column; gap:7px; }
+
+  .sess{
+    display:flex; align-items:center; gap:11px; cursor:pointer; user-select:none;
+    background:#fff; border:2px solid var(--c,#ffd0e6); border-radius:14px;
+    padding:8px 12px; transition:transform .1s, background .15s, border-color .15s;
+  }
+  .sess:hover{ transform:translateX(2px); }
+  .sess:active{ transform:scale(.99); }
+  .sess.checked{ background:color-mix(in srgb, var(--c) 14%, #fff); border-color:var(--c); }
+  .check{
+    width:30px; height:30px; flex:none; border-radius:9px; border:3px solid var(--c,#ffb3d4);
+    background:#fff; display:grid; place-items:center; transition:.15s; font-size:0;
+  }
+  .sess.checked .check{ background:var(--c); border-color:var(--c); }
+  .check::after{ content:"✓"; color:#fff; font-weight:900; font-size:18px; transform:scale(0); transition:transform .18s cubic-bezier(.34,1.56,.64,1); }
+  .sess.checked .check::after{ transform:scale(1); }
+  .sess .body{ flex:1; min-width:0; }
+  .sess .pname{ font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:var(--ink); display:flex; align-items:center; gap:7px; }
+  .sess.checked .pname{ text-decoration:line-through; text-decoration-color:var(--c); text-decoration-thickness:2px; opacity:.7; }
+  .sess .meta{ font-size:11.5px; color:var(--ink-soft); font-weight:700; }
+  .sess .emo{ font-size:18px; }
+  .ext{ font-size:10.5px; font-weight:800; color:var(--coral); background:#fff0eb; border-radius:8px; padding:2px 7px; margin-left:6px; }
+
+  /* day-off row */
+  .day.off{ opacity:.85; }
+  .offcard{
+    flex:1; display:flex; align-items:center; gap:10px; justify-content:center;
+    background:linear-gradient(135deg,#fff6e6,#ffeede); border:2px dashed var(--sun);
+    border-radius:14px; padding:10px; font-family:'Baloo 2',cursive; font-weight:700; color:var(--coral);
+  }
+
+  footer{ text-align:center; margin-top:26px; color:var(--ink-soft); font-size:12.5px; font-weight:700; }
+  footer .heart{ color:var(--pink); }
+
+  /* confetti + celebration */
+  #confetti{ position:fixed; inset:0; pointer-events:none; z-index:50; }
+  .celebrate{
+    position:fixed; inset:0; z-index:60; display:none; place-items:center;
+    background:rgba(155,93,229,.35); backdrop-filter:blur(3px);
+  }
+  .celebrate.show{ display:grid; }
+  .celebrate .box{
+    background:#fff; border-radius:28px; padding:30px 34px; text-align:center; max-width:340px;
+    box-shadow:var(--shadow-lg); animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .celebrate h3{ font-family:'Baloo 2',cursive; color:var(--pink); font-size:30px; margin:6px 0 8px; }
+  .celebrate p{ color:var(--ink); font-weight:700; margin:0 0 18px; }
+  .celebrate .big{ font-size:60px; }
+
+  /* mute toggle visual */
+  #muteBtn.off{ opacity:.55; }
+</style>
+</head>
+<body>
+<div class="bg-deco" id="bgDeco"></div>
+
+<div class="wrap">
+  <header>
+    <h1 class="title">Sarah's <span class="spark">🌸</span> Summer Camp</h1>
+    <div class="subtitle">✨ 2026 Adventure Calendar ✨ 🎨 art • 🎮 games • 🌸 anime</div>
+    <p class="where">🏫 Stratford Preparatory · Blackford</p>
+    <a class="addr" href="https://maps.google.com/?q=3800+Blackford+Avenue,+San+Jose,+CA+95117" target="_blank" rel="noopener">📍 3800 Blackford Avenue, San Jose, CA 95117</a>
+    <a class="addr" href="tel:+14082474400">📞 (408) 247-4400</a>
+  </header>
+
+  <!-- Progress hero -->
+  <section class="hero">
+    <h2>My Camp Progress 🏆</h2>
+    <p id="heroMsg">Check off each session as you finish it!</p>
+    <div class="barwrap">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="runner" id="runner" style="left:0%">🏃‍♀️</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b id="statDone">0</b> done</div>
+      <div class="stat"><b id="statLeft">0</b> to go</div>
+      <div class="stat">🌟 <b id="statBadges">0</b> week badges</div>
+    </div>
+  </section>
+
+  <!-- Program legend -->
+  <div class="legend" id="legend"></div>
+
+  <!-- Camp info -->
+  <section class="info">
+    <h3 class="info-title">☀️ Sarah's Daily Rhythm</h3>
+    <div class="rhythm">
+      <div class="rstep"><b>7:30 AM</b><span>Earliest drop-off — free supervision in J-1 before camp 📖</span></div>
+      <div class="rstep"><b>9:00–12:00</b><span>📚 Middle School Prep (morning camp)</span></div>
+      <div class="rstep"><b>12:00–1:00</b><span>🍱 Supervised lunch — pack a lunch!</span></div>
+      <div class="rstep"><b>1:00–4:00</b><span>🎨 Afternoon camp</span></div>
+      <div class="rstep"><b>4:00–6:00</b><span>🌙 Extended Day — pick up anytime, by 6:00 PM</span></div>
+    </div>
+
+    <details class="grown">
+      <summary>📋 Info for grown-ups</summary>
+      <div class="grown-body">
+        <p><b>🍱 Pack a lunch</b> — no lunch service in summer. Campus is <b>not nut-free</b>.</p>
+        <p><b>🚗 Drop-off:</b> enter <b>Gate 1</b> from Boynton Ave. or <b>Gate 2</b> from Saratoga Ave. Pull forward along the curb; students enter through the Main Entrance (Building A).</p>
+        <p><b>🅿️ Pick-up:</b> all cars enter <b>Gate 2</b> (Saratoga side), take the long loop to the back of the lot, then turn left at the cones. Place the visor card on the right / curbside of the windshield.</p>
+        <p><b>⏰ Late pick-up:</b> $5 for every 5 minutes after 6:00 PM.</p>
+        <p><b>🎌 Closed for holidays:</b> June 19 (Juneteenth) &amp; July 3 (Fourth of July).</p>
+        <p><b>📞 Front office</b> — Ms. Shanley · <a href="mailto:rshanley@stratfordschools.com">rshanley@stratfordschools.com</a> · (408) 247-4400</p>
+        <p><b>🤒 Absences / late arrival</b> · <a href="mailto:spbattendance@stratfordschools.com">spbattendance@stratfordschools.com</a> · (408) 247-4400</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn pink" id="todayBtn">📅 Jump to Today</button>
+    <button class="btn ghost" id="muteBtn">🔊 Sounds</button>
+    <button class="btn ghost" id="resetBtn">🔄 Reset</button>
+  </div>
+
+  <!-- Weeks render here -->
+  <div id="calendar"></div>
+
+  <footer>
+    Made with <span class="heart">♥</span> for Sarah · Have the best summer! 🌸🎮🎨<br>
+    Tip: tap any box to check it off. Your stars are saved automatically.
+  </footer>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="celebrate" id="celebrate" onclick="this.classList.remove('show')">
+  <div class="box">
+    <div class="big" id="celebBig">🎉</div>
+    <h3 id="celebTitle">Yay!</h3>
+    <p id="celebText"></p>
+    <button class="btn pink" onclick="document.getElementById('celebrate').classList.remove('show')">Awesome! ✨</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ⬇️  EDIT HERE  ⬇️   — Sarah's real schedule lives in this block.
+   To change anything (dates, program names, times), just edit below.
+   Months are 1-based here for readability (6 = June, 7 = July).
+   ===================================================================== */
+
+const CAMPER   = "Sarah";
+const LOCATION = "Stratford Preparatory · Blackford";
+
+// Each program: a color, an emoji, the session label, and its time.
+const PROGRAMS = {
+  msp:     { name:"Middle School Prep",            emoji:"📚", color:"#9b5de5", time:"9:00 AM – Noon" },
+  solid:   { name:"Solidworks & 3D Printing",      emoji:"🖨️", color:"#4ec5f0", time:"1:00 – 4:00 PM" },
+  art:     { name:"Art Club",                       emoji:"🎨", color:"#ff5fa2", time:"1:00 – 4:00 PM" },
+  journal: { name:"Creative Journaling",            emoji:"📓", color:"#ff8a6b", time:"1:00 – 4:00 PM" },
+  python:  { name:"Python Programming",             emoji:"🐍", color:"#3ec9a7", time:"1:00 – 4:00 PM" },
+};
+
+// MORNING program (every weekday it runs). [startMonth, startDay, endMonth, endDay]
+const MORNING = [
+  { prog:"msp", start:[6,8],  end:[7,2]  },   // Middle School Prep  Jun 8 – Jul 2
+  { prog:"msp", start:[7,6],  end:[7,31] },   // Middle School Prep  Jul 6 – Jul 31
+];
+
+// AFTERNOON programs (1–4 PM). "ext:true" = Extended Day aftercare until 6:00 PM.
+const AFTERNOON = [
+  { prog:"solid",   start:[6,8],  end:[6,26], ext:true },  // Jun 8  – Jun 26
+  { prog:"art",     start:[6,29], end:[7,2],  ext:true },  // Jun 29 – Jul 2
+  { prog:"journal", start:[7,6],  end:[7,10], ext:true },  // Jul 6  – Jul 10
+  { prog:"python",  start:[7,13], end:[7,31], ext:true },  // Jul 13 – Jul 31
+];
+
+// Days with NO camp — school closed for federal holidays.
+const HOLIDAYS = [
+  { md:[6,19], name:"Juneteenth" },      // Jun 19 — closed
+  { md:[7,3],  name:"Fourth of July" },  // Jul 3  — closed
+];
+
+const YEAR = 2026;
+const EXTENDED_END = "6:00 PM";
+
+// Cute sticker pool earned for completing a full week.
+const STICKERS = ["🌸","🎀","🦄","🌟","🍓","🎨","🎮","🐱","🌈","🧁","✨","🐰","🌷","🍡"];
+
+/* =====================================================================
+   ⬆️  END EDIT ZONE — app logic below (no need to touch).
+   ===================================================================== */
+
+const MS_DAY = 86400000;
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const pad = n => String(n).padStart(2,"0");
+const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+function toDate([m,d]){ return new Date(YEAR, m-1, d); }
+function inRange(date, start, end){
+  const t = date.getTime();
+  return t >= toDate(start).getTime() && t <= toDate(end).getTime();
+}
+function holidayFor(date){ return HOLIDAYS.find(h => toDate(h.md).getTime() === date.getTime()) || null; }
+
+// Find the overall camp span (earliest start → latest end across all blocks).
+function span(){
+  const all = [...MORNING, ...AFTERNOON];
+  let lo = toDate(all[0].start), hi = toDate(all[0].end);
+  all.forEach(b => { const s=toDate(b.start), e=toDate(b.end); if(s<lo)lo=s; if(e>hi)hi=e; });
+  return [lo, hi];
+}
+
+// Build the list of camp days, grouped into Monday-start weeks.
+function buildWeeks(){
+  const [lo, hi] = span();
+  const weeks = []; let cur = null; let lastMonday = null;
+
+  for(let t = lo.getTime(); t <= hi.getTime(); t += MS_DAY){
+    const date = new Date(t);
+    const dow = date.getDay();
+    if(dow === 0 || dow === 6) continue;            // skip weekends
+
+    // start a new week card on Mondays (or the very first day)
+    const monday = new Date(date); monday.setDate(date.getDate() - (dow-1));
+    const mKey = key(monday);
+    if(mKey !== lastMonday){
+      cur = { monday:new Date(monday), days:[] };
+      weeks.push(cur); lastMonday = mKey;
+    }
+
+    const hol = holidayFor(date);
+    if(hol){ cur.days.push({ date, off:true, holiday:hol.name }); continue; }
+
+    const mBlock = MORNING.find(b => inRange(date, b.start, b.end));
+    const aBlock = AFTERNOON.find(b => inRange(date, b.start, b.end));
+    if(!mBlock && !aBlock) continue;                // a day with nothing scheduled
+
+    const sessions = [];
+    if(mBlock) sessions.push({ id:`${key(date)}-am`, prog:mBlock.prog });
+    if(aBlock) sessions.push({ id:`${key(date)}-pm`, prog:aBlock.prog, ext:aBlock.ext });
+    cur.days.push({ date, sessions });
+  }
+  // drop any empty week shells
+  return weeks.filter(w => w.days.length);
+}
+
+const WEEKS = buildWeeks();
+
+// ---------- persistent state ----------
+const STORE = "sarah_camp_2026";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e){ state = {}; }
+let earnedBadges = {};
+try { earnedBadges = JSON.parse(localStorage.getItem(STORE+"_badges") || "{}"); } catch(e){ earnedBadges = {}; }
+let muted = localStorage.getItem(STORE+"_mute") === "1";
+const save = () => {
+  localStorage.setItem(STORE, JSON.stringify(state));
+  localStorage.setItem(STORE+"_badges", JSON.stringify(earnedBadges));
+};
+
+// ---------- totals ----------
+function allSessions(){ return WEEKS.flatMap(w => w.days.filter(d=>!d.off).flatMap(d => d.sessions)); }
+const TOTAL = allSessions().length;
+
+// ---------- render: legend ----------
+function renderLegend(){
+  const order = ["msp","solid","art","journal","python"];
+  document.getElementById("legend").innerHTML = order.map(id=>{
+    const p = PROGRAMS[id];
+    return `<div class="leg" style="--c:${p.color}">
+      <div class="ico">${p.emoji}</div>
+      <div><div class="nm">${p.name}</div><div class="tm">${p.time}</div></div>
+    </div>`;
+  }).join("");
+}
+
+// ---------- render: weeks ----------
+function fmtRange(week){
+  const days = week.days.map(d=>d.date);
+  const a = days[0], b = days[days.length-1];
+  const mo = dt => dt.toLocaleString('en-US',{month:'short'});
+  return `${mo(a)} ${a.getDate()} – ${mo(b)} ${b.getDate()}`;
+}
+
+function renderCalendar(){
+  const cal = document.getElementById("calendar");
+  cal.innerHTML = WEEKS.map((w, wi) => {
+    const rows = w.days.map(d=>{
+      const dow = DOW[d.date.getDay()];
+      const dnum = `${d.date.getMonth()+1}/${d.date.getDate()}`;
+      if(d.off){
+        return `<div class="day off">
+          <div class="daydate"><div class="dow">${dow}</div><div class="dnum">${dnum}</div></div>
+          <div class="offcard">🎉 ${d.holiday} — no camp today! Enjoy the day off 🌸</div>
+        </div>`;
+      }
+      const dayDone = d.sessions.every(s => state[s.id]);
+      const sess = d.sessions.map(s=>{
+        const p = PROGRAMS[s.prog];
+        const on = state[s.id] ? "checked":"";
+        const ext = s.ext ? `<span class="ext">+ Extended → ${EXTENDED_END}</span>` : "";
+        const block = s.id.endsWith("am") ? "Morning" : "Afternoon";
+        return `<div class="sess ${on}" style="--c:${p.color}" data-id="${s.id}" role="button" tabindex="0" aria-pressed="${!!state[s.id]}">
+          <div class="check"></div>
+          <div class="body">
+            <div class="pname"><span class="emo">${p.emoji}</span>${p.name}</div>
+            <div class="meta">${block} · ${p.time}${ext}</div>
+          </div>
+        </div>`;
+      }).join("");
+      return `<div class="day">
+        <div class="daydate">
+          <div class="dow">${dow}</div><div class="dnum">${dnum}</div>
+          <div class="dot ${dayDone?'full':''}"></div>
+        </div>
+        <div class="sessions">${sess}</div>
+      </div>`;
+    }).join("");
+
+    const badge = earnedBadges[wi] || "";
+    return `<div class="week ${badge?'done':''}" data-week="${wi}">
+      <div class="week-head">
+        <div><div class="wk">Week ${wi+1}</div><div class="rng">${fmtRange(w)}</div></div>
+        <div class="badge-slot" data-slot="${wi}">${badge}</div>
+      </div>
+      <div class="days">${rows}</div>
+    </div>`;
+  }).join("");
+
+  // wire up clicks
+  cal.querySelectorAll(".sess").forEach(el=>{
+    el.addEventListener("click", ()=> toggle(el));
+    el.addEventListener("keydown", e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); toggle(el);} });
+  });
+}
+
+// ---------- toggle a session ----------
+function toggle(el){
+  const id = el.dataset.id;
+  const now = !state[id];
+  state[id] = now;
+  el.classList.toggle("checked", now);
+  el.setAttribute("aria-pressed", now);
+  if(now){ pop(); sparkle(el); }
+  // update day dot
+  const dayEl = el.closest(".day");
+  const dot = dayEl.querySelector(".dot");
+  const dayDone = [...dayEl.querySelectorAll(".sess")].every(s=>s.classList.contains("checked"));
+  if(dot) dot.classList.toggle("full", dayDone);
+
+  checkWeek(el.closest(".week"));
+  save();
+  updateProgress();
+}
+
+// ---------- week completion → badge + confetti ----------
+function checkWeek(weekEl){
+  if(!weekEl) return;
+  const wi = +weekEl.dataset.week;
+  const sessions = [...weekEl.querySelectorAll(".sess")];
+  const complete = sessions.length && sessions.every(s=>s.classList.contains("checked"));
+  if(complete && !earnedBadges[wi]){
+    const sticker = STICKERS[wi % STICKERS.length];
+    earnedBadges[wi] = sticker;
+    const slot = weekEl.querySelector(".badge-slot");
+    slot.textContent = sticker; slot.classList.add("pop");
+    weekEl.classList.add("done");
+    save(); updateProgress();
+    burst(160);
+    setTimeout(()=>{
+      celebrate(sticker, `Week ${wi+1} complete!`, `You earned a ${sticker} sticker, ${CAMPER}! Keep it up! 🌸`);
+    }, 250);
+  } else if(!complete && earnedBadges[wi]){
+    delete earnedBadges[wi];
+    const slot = weekEl.querySelector(".badge-slot");
+    slot.textContent = ""; weekEl.classList.remove("done");
+  }
+}
+
+// ---------- progress bar ----------
+function updateProgress(){
+  const done = allSessions().filter(s=>state[s.id]).length;
+  const left = TOTAL - done;
+  const pct = TOTAL ? Math.round(done/TOTAL*100) : 0;
+  document.getElementById("barFill").style.width = pct+"%";
+  document.getElementById("runner").style.left = pct+"%";
+  document.getElementById("statDone").textContent = done;
+  document.getElementById("statLeft").textContent = left;
+  document.getElementById("statBadges").textContent = Object.keys(earnedBadges).length;
+
+  const msg = document.getElementById("heroMsg");
+  if(pct===0) msg.textContent = "Let's get started — check off your first session! ✏️";
+  else if(pct<25) msg.textContent = "Great start! You're on your way 🌱";
+  else if(pct<50) msg.textContent = "Look at you go! Almost halfway 🎨";
+  else if(pct<75) msg.textContent = "Over halfway — you're a superstar! ⭐";
+  else if(pct<100) msg.textContent = "So close to the finish line! 🏁";
+  else msg.textContent = "🎉 SUMMER COMPLETE! You did it, " + CAMPER + "! 🎉";
+
+  if(pct===100 && !state.__finale){
+    state.__finale = true; save();
+    burst(400);
+    setTimeout(()=> celebrate("🏆", "Summer Champion!", `You finished EVERY camp day, ${CAMPER}! What an amazing summer. 🌸🎮🎨`), 400);
+  }
+  if(pct<100) state.__finale = false;
+}
+
+// ---------- little pop sound ----------
+let actx = null;
+function pop(){
+  if(muted) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type="triangle"; o.frequency.setValueAtTime(620, actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1040, actx.currentTime+.12);
+    g.gain.setValueAtTime(.18, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+.18);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.2);
+  }catch(e){}
+}
+
+// ---------- sparkle burst at an element ----------
+function sparkle(el){
+  const r = el.getBoundingClientRect();
+  const cx = r.left + 38, cy = r.top + r.height/2;
+  const emojis = ["✨","🌸","⭐","💖","🎀"];
+  for(let i=0;i<7;i++){
+    const s = document.createElement("div");
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;font-size:${14+Math.random()*12}px;z-index:55;pointer-events:none;transition:transform .7s ease-out, opacity .7s;`;
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{
+      const ang = Math.random()*Math.PI*2, dist = 30+Math.random()*55;
+      s.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist - 20}px) rotate(${Math.random()*180-90}deg)`;
+      s.style.opacity = "0";
+    });
+    setTimeout(()=> s.remove(), 750);
+  }
+}
+
+// ---------- confetti ----------
+const cv = document.getElementById("confetti"), cx2 = cv.getContext("2d");
+let parts = [];
+function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", resize); resize();
+function burst(n){
+  const colors = ["#ff5fa2","#9b5de5","#ffc24b","#3ec9a7","#4ec5f0","#ff8a6b","#ffb3d4"];
+  for(let i=0;i<n;i++){
+    parts.push({
+      x: innerWidth/2 + (Math.random()-.5)*200, y: innerHeight*0.35,
+      vx:(Math.random()-.5)*11, vy: Math.random()*-13-4,
+      g:0.32+Math.random()*0.15, s:6+Math.random()*8,
+      c: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*6, vr:(Math.random()-.5)*0.4, life: 120+Math.random()*40
+    });
+  }
+  if(parts.length === n) requestAnimationFrame(loop);
+}
+function loop(){
+  cx2.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.rot+=p.vr; p.life--;
+    cx2.save(); cx2.translate(p.x,p.y); cx2.rotate(p.rot);
+    cx2.fillStyle=p.c; cx2.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); cx2.restore();
+  });
+  parts = parts.filter(p => p.life>0 && p.y < cv.height+30);
+  if(parts.length) requestAnimationFrame(loop); else cx2.clearRect(0,0,cv.width,cv.height);
+}
+
+// ---------- celebration modal ----------
+function celebrate(big, title, text){
+  document.getElementById("celebBig").textContent = big;
+  document.getElementById("celebTitle").textContent = title;
+  document.getElementById("celebText").textContent = text;
+  document.getElementById("celebrate").classList.add("show");
+}
+
+// ---------- background sparkles (the cute floating things) ----------
+// Stratified (jittered-grid) placement so they spread EVENLY across the
+// whole page — one per cell with a small random offset, no clumping.
+function bgDeco(){
+  const host = document.getElementById("bgDeco");
+  if(!host) return;
+  const icons = ["🌸","✨","🎀","⭐","🎮","🎨","💖","🌷","🍓","🌈","🧁","🐱"];
+  const COLS = 4, ROWS = 6;            // 24 evenly-distributed pieces
+  const cw = 100/COLS, ch = 100/ROWS;  // cell size in %
+  let i = 0;
+  for(let r=0; r<ROWS; r++){
+    for(let c=0; c<COLS; c++){
+      const s = document.createElement("span");
+      s.textContent = icons[i % icons.length];
+      // center of the cell + jitter within the middle 60% (keeps margins clean)
+      const x = c*cw + cw*(0.2 + Math.random()*0.6);
+      const y = r*ch + ch*(0.2 + Math.random()*0.6);
+      s.style.left = x.toFixed(2)+"%";
+      s.style.top  = y.toFixed(2)+"%";
+      s.style.animationDelay = (Math.random()*9).toFixed(2)+"s";
+      s.style.animationDuration = (8 + Math.random()*4).toFixed(2)+"s";
+      s.style.fontSize = (17 + Math.random()*16).toFixed(0)+"px";
+      host.appendChild(s);
+      i++;
+    }
+  }
+}
+
+// ---------- toolbar ----------
+document.getElementById("resetBtn").onclick = ()=>{
+  if(confirm("Clear all of Sarah's check marks and start fresh?")){
+    state = {}; earnedBadges = {}; save();
+    renderCalendar(); updateProgress();
+  }
+};
+const muteBtn = document.getElementById("muteBtn");
+function paintMute(){ muteBtn.textContent = muted ? "🔇 Sounds" : "🔊 Sounds"; muteBtn.classList.toggle("off", muted); }
+muteBtn.onclick = ()=>{ muted = !muted; localStorage.setItem(STORE+"_mute", muted?"1":"0"); paintMute(); if(!muted) pop(); };
+document.getElementById("todayBtn").onclick = ()=>{
+  const today = new Date(); today.setHours(0,0,0,0);
+  // find the closest day element by date
+  let best=null, bestDiff=Infinity;
+  WEEKS.forEach((w,wi)=> w.days.forEach(d=>{
+    const diff = Math.abs(d.date.getTime() - today.getTime());
+    if(diff < bestDiff){ bestDiff = diff; best = {wi}; }
+  }));
+  if(best){
+    const el = document.querySelector(`.week[data-week="${best.wi}"]`);
+    if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.style.transition="box-shadow .3s"; el.style.boxShadow="0 0 0 4px var(--pink)"; setTimeout(()=> el.style.boxShadow="", 1500); }
+  }
+};
+
+// ---------- init ----------
+renderLegend();
+renderCalendar();
+updateProgress();
+bgDeco();
+paintMute();
+</script>
+</body>
+</html>
